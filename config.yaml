@@ -1,0 +1,32 @@
+model:
+  input_size: 128
+  num_classes: 6
+  dropout_rate: 0.5
+
+training:
+  epochs: 100
+  batch_size: 32
+  learning_rate: 0.001
+  train_split: 0.8
+  seed: 42
+
+augmentation:
+  rotation_range: 40
+  shear_range: 0.2
+  zoom_range: 0.2
+  brightness_range: [0.5, 1.5]
+  horizontal_flip: true
+
+classes:
+  - cavity
+  - cracks
+  - inclusion
+  - lack_of_fusion
+  - normal
+  - shape_defects
+
+paths:
+  raw_data: data/raw
+  processed_data: data/processed
+  model_save: models/best_model.h5
+  logs: logs/
